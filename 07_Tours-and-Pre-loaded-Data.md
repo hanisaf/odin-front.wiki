@@ -34,3 +34,6 @@ Each element is a step that takes `anochorId` of the element, the `content` of t
 ## Url
 To show the tour, add the `?tour=tourname` (or `&tour=tourname`) to the url, to show the tour based on this file: `assets/files/tourname.tour.json`.\
 The `tourname` in above example is the first section of file name that contains tour settings.
+
+# Pre-loaded data
+saved workspace can be preloaded ...
