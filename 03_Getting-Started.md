@@ -24,3 +24,9 @@ Data are paged based on the value set in the Configuration file. (default is `10
 ## Graph
 
 The center pane shows a graph after running a query. Nodes and links of the graph are selectable, you can select a node, a link,  multi nodes, or multi links by clicking on them. Selecting nodes and links is helpful to do some operations on a portion of the graph.
+
+# A detailed walkthrough
+
+- creating a concept
+- configuring a query
+- ...
