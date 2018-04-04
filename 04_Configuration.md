@@ -1,6 +1,16 @@
 # Configuration
 
+## Default Configuration
+
 The default configuration file is located at `src/assets/files/default.config.json`. The reason for inserting this file into `assets` directory is to make it accessible after switching to the angular production mode.
+
+## Custom Configuration
+
+It is possible to have different config file and use each based on the application or scenario. You can load a cusom config file by placing it into `src/assets/files`. For example:\
+`src/assets/files/demo.config.json`
+
+Then, pass the file name (without extension) as a query string. For example:\
+`http://yourserver/?config=demo`
 
 ***
 
