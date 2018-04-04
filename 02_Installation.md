@@ -1,12 +1,21 @@
-# Installation
+# Demo installation
+
+If you wish to demo ODIN and try it on a sample dataset, we provide a simple way to configure it via Docker. We provide a Docker compose file
+
+- Two containers (ES 6, Nginx)
+- Extract demo/data.zip and mount it ES data
+- Extract the dist.zip and mount it in Nginx containers
+- 
+
+# Full installation
 
 ## Prerequisites (to run or compile)
 
-1. Elastic Search
+1. Elasticsearch
 
- ODIN connects to an instance of the [Elastic Search](https://www.elastic.co/downloads/elasticsearch) (version 6.0.0 or newer).
+ ODIN connects to an instance of the [Elasticsearch](https://www.elastic.co/downloads/elasticsearch) (version 6.0.0 or newer).
 
-2. Matomo
+2. Matomo (optional, needed for analytics service)
 
 If you install Matomo, [configure](08_Analytics) it, and enable it in ODIN, it records user statistics and different events.
 
@@ -18,7 +27,7 @@ Note: if you are using a subdirecotry (not installing a root) you need to change
 <base href="/app/">
 ````
 
-## Compiling
+# Compiling from source
 
 Prerequisites
 
