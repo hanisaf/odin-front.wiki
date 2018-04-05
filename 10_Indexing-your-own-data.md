@@ -6,3 +6,5 @@ Under misc/data-loader there are two python scripts: preprocessor and indexer
 # preprocessor
 
 # indexer
+
+# Example
