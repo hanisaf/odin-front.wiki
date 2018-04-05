@@ -14,16 +14,20 @@ ODIN by default will allow for exploring any data set (i.e. index) in Elasticsea
 
 Here are few configurations tips that we use for our own production server:
 
-#### Enable CORS by adding the following three lines to config/config/elasticsearch.yml
+####  Enable Cross-Origin Resource Sharing (CORS)
+
+Enable CORS by adding the following three lines to config/config/elasticsearch.yml
 
 http.cors.enabled: true
 http.cors.allow-origin: /.*/
 http.cors.allow-credentials: true
 
-#### To allow for public access over the Internet, in config/elasticsearch.yml set the bind address to global for public use
+#### Enable public access (optional)
+
+To allow for public access over the Internet, in config/elasticsearch.yml set the bind address to global for public use
 network.host: [_local_, _global_]
 
-#### (optional) install readonlyrest plugin
+#### Install a security plugin (optional)
 
 Elasticsearch does not provide a security layer. Running Elasticsearch on a public server is strongly discouraged. Several commercial and open-source plugins are available to add a security layer to Elasticsearch. We like and use [ReadonlyREST](https://github.com/sscarduzio/elasticsearch-readonlyrest-plugin).
 
@@ -50,6 +54,7 @@ readonlyrest:
 
 ### 2 Web server 
 
+You will need a webserver to run ODIN. ODIN is tested in both Apache and Nginx. 
 Extract [`dist.zip`](../src/dist/dist.zip) to your static web server (e.g. nginx), then follow the instructions on the [Configuration](04_Configuration.md) page
 
 Note: if you are using a subdirecotry (not installing a root) you need to change base href in the `index.html` file. For example:
