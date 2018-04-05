@@ -41,10 +41,10 @@ create file conf/readonlyrest.yml and add the following snippet
 readonlyrest:
     access_control_rules:
 
-    - name: "Block 1 - Allowing anything from localhost"
-      hosts: [127.0.0.1]
+    - name: "Block 1 - Allowing anything from localhost and your own server"
+      hosts: [127.0.0.1,your.own.server.domain]
 
-    - name: "Block 2 - Other hosts can only read certain indices"
+    - name: "Block 2 - Other hosts can only read data"
       actions: ["indices:data/read/*","indices:admin/get","indices:admin/mappings/get","cluster:monitor/main"]
       indices: ["*"]
 ```
@@ -56,22 +56,25 @@ readonlyrest:
 
 The second step is to extract ODIN web application into a running web server. ODIN is tested in both Apache and Nginx and should work in other web servers.
  
-Extract [`dist.zip`](../src/dist/dist.zip) to your static web server (e.g. nginx), then follow the instructions on the [Configuration](04_Configuration.md) page
-
-Note: if you are using a subdirecotry (not installing a root) you need to change base href in the `index.html` file. For example:
+Extract [`dist.zip`](../src/dist/dist.zip) to the root of your web server (e.g. nginx). If you are using a subdirecotry (not installing on the root root) you need to change base href in the `index.html` file. For example:
 ```html
 <base href="/app/">
 ````
+You will need to configure ODIN, most importantly you will need to specify the address of the Elasticsearch host. Follow the instructions on the [configuration page](04_Configuration.md) for full details.
+
+You should now be able to run ODIN by entering the URL in a browser.
 
 ### 3 Matomo (optional, needed for analytics service)
 
 ODIN can report usage and other statistics to [Matomo](https://matomo.org/) open-source analytics (previously known as Piwik). 
 
-After you install Matomo, [configure](08_Analytics) it, and enable it in ODIN, it records user statistics and different events.
+After you install Matomo, [enable it and configure it](08_Analytics) to record user statistics and different events.
 
 
 
 # Compiling from source
+
+ODIN is an Angular application.
 
 Prerequisites
 
