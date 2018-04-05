@@ -10,7 +10,7 @@ ODIN connects to an instance of the [Elasticsearch](https://www.elastic.co/downl
 
 Installing and configuring Elasticsearch can be an involved process. Take a look at the [official guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/_installation.html). If you wish to explore ODIN for a quick demo, take a look at the demo installation using Docker below. You can also take a look at our [online demo](http://odin.law.uga.edu).
 
-ODIN by default will allow for exploring any data set (i.e. index) in Elasticsearch. To restrict what data users can explore, you will need to edit [the configuration file](04_Configuration.md). To load your own data sets from CSV for JSON files take a look at [loading data](10_Indexing your own data.md)
+ODIN by default will allow for exploring any data set (i.e. index) in Elasticsearch. To restrict what data users can explore, you will need to edit [the configuration file](04_Configuration.md). To load your own data sets from CSV for JSON files take a look at [loading data](10_Indexing-your-own-data.md)
 
 Here are few configurations tips that we use for our own production server:
 
@@ -24,7 +24,7 @@ http.cors.allow-credentials: true
 
 #### Enable public access (optional)
 
-To allow for public access over the Internet, in config/elasticsearch.yml set the bind address to global for public use
+To allow for public access over the Internet, in `config/elasticsearch.yml` set the bind address to global for public use
 network.host: [_local_, _global_]
 
 #### Install a security plugin (optional)
@@ -37,7 +37,7 @@ bin/elasticsearch-plugin install file://<download_path>/readonlyrest-*.zip
 
 create file conf/readonlyrest.yml and add the following snippet
 
-"""
+```
 readonlyrest:
     access_control_rules:
 
@@ -47,7 +47,7 @@ readonlyrest:
     - name: "Block 2 - Other hosts can only read certain indices"
       actions: ["indices:data/read/*","indices:admin/get","indices:admin/mappings/get","cluster:monitor/main"]
       indices: ["*"]
-"""
+```
 
 
 
