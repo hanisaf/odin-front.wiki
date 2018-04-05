@@ -2,9 +2,7 @@
 
 # Full installation
 
-## Prerequisites (to run or compile)
-
-### 1 Elasticsearch
+## 1 Elasticsearch
 
 ODIN connects to an instance of the [Elasticsearch](https://www.elastic.co/downloads/elasticsearch) (version 6.0.0 or newer). Note that because Elasticsearch 6 introduced several major breaking changes, ODIN does not support any earlier version. If you wish to run ODIN on Elasticsearch 2 or 5 please contanct the developers. We can provide a prior release of ODIN, however, we do not maintain and cannot support that old version.
 
@@ -14,7 +12,7 @@ ODIN by default will allow for exploring any data set (i.e. index) in Elasticsea
 
 Here are few configurations tips that we use for our own production server:
 
-####  Enable Cross-Origin Resource Sharing (CORS)
+###  Enable Cross-Origin Resource Sharing (CORS)
 
 Enable CORS by adding the following three lines to config/config/elasticsearch.yml
 
@@ -22,12 +20,12 @@ http.cors.enabled: true
 http.cors.allow-origin: /.*/
 http.cors.allow-credentials: true
 
-#### Enable public access (optional)
+### Enable public access (optional)
 
 To allow for public access over the Internet, in `config/elasticsearch.yml` set the bind address to global for public use
 network.host: [_local_, _global_]
 
-#### Install a security plugin (optional)
+### Install a security plugin (optional)
 
 Elasticsearch does not provide a security layer. Running Elasticsearch on a public server is strongly discouraged. Several commercial and open-source plugins are available to add a security layer to Elasticsearch. We like and use [ReadonlyREST](https://github.com/sscarduzio/elasticsearch-readonlyrest-plugin).
 
@@ -52,7 +50,7 @@ readonlyrest:
 
 
 
-### 2 Web server 
+## 2 Web server 
 
 The second step is to extract ODIN web application into a running web server. ODIN is tested in both Apache and Nginx and should work in other web servers.
  
@@ -64,7 +62,7 @@ You will need to configure ODIN, most importantly you will need to specify the a
 
 You should now be able to run ODIN by entering the URL in a browser.
 
-### 3 Matomo (optional, needed for analytics service)
+## 3 Matomo (optional, needed for analytics service)
 
 ODIN can report usage and other statistics to [Matomo](https://matomo.org/) open-source analytics (previously known as Piwik). 
 
