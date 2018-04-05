@@ -8,7 +8,7 @@
 
 ODIN connects to an instance of the [Elasticsearch](https://www.elastic.co/downloads/elasticsearch) (version 6.0.0 or newer). Note that because Elasticsearch 6 introduced several major breaking changes, ODIN does not support any earlier version. If you wish to run ODIN on Elasticsearch 2 or 5 please contanct the developers. We can provide a prior release of ODIN, however, we do not maintain and cannot support that old version.
 
-Installing and configuring Elasticsearch can be an involved process. Take a look at the [official guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/_installation.html). If you wish to explore ODIN for a quick demo, take a look at the demo installation below. You can also take a look at our [online demo](http://odin.law.uga.edu).
+Installing and configuring Elasticsearch can be an involved process. Take a look at the [official guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/_installation.html). If you wish to explore ODIN for a quick demo, take a look at the demo installation using Docker below. You can also take a look at our [online demo](http://odin.law.uga.edu).
 
 ODIN by default will allow for exploring any data set (i.e. index) in Elasticsearch. To restrict what data users can explore, you will need to edit [the configuration file](04_Configuration.md). To load your own data sets from CSV for JSON files take a look at [loading data](10_Indexing your own data.md)
 
@@ -54,7 +54,8 @@ readonlyrest:
 
 ### 2 Web server 
 
-You will need a webserver to run ODIN. ODIN is tested in both Apache and Nginx. 
+The second step is to extract ODIN web application into a running web server. ODIN is tested in both Apache and Nginx and should work in other web servers.
+ 
 Extract [`dist.zip`](../src/dist/dist.zip) to your static web server (e.g. nginx), then follow the instructions on the [Configuration](04_Configuration.md) page
 
 Note: if you are using a subdirecotry (not installing a root) you need to change base href in the `index.html` file. For example:
@@ -64,7 +65,9 @@ Note: if you are using a subdirecotry (not installing a root) you need to change
 
 ### 3 Matomo (optional, needed for analytics service)
 
-If you install Matomo, [configure](08_Analytics) it, and enable it in ODIN, it records user statistics and different events.
+ODIN can report usage and other statistics to [Matomo](https://matomo.org/) open-source analytics (previously known as Piwik). 
+
+After you install Matomo, [configure](08_Analytics) it, and enable it in ODIN, it records user statistics and different events.
 
 
 
