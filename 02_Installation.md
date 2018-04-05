@@ -4,23 +4,57 @@
 
 ## Prerequisites (to run or compile)
 
-1. Elasticsearch
+### 1 Elasticsearch
 
 ODIN connects to an instance of the [Elasticsearch](https://www.elastic.co/downloads/elasticsearch) (version 6.0.0 or newer). Note that because Elasticsearch 6 introduced several major breaking changes, ODIN does not support any earlier version. If you wish to run ODIN on Elasticsearch 2 or 5 please contanct the developers. We can provide a prior release of ODIN, however, we do not maintain and cannot support that old version.
 
 Installing and configuring Elasticsearch can be an involved process. Take a look at the [official guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/_installation.html). If you wish to explore ODIN for a quick demo, take a look at the demo installation below. You can also take a look at our [online demo](http://odin.law.uga.edu).
- 
-2. Matomo (optional, needed for analytics service)
 
-If you install Matomo, [configure](08_Analytics) it, and enable it in ODIN, it records user statistics and different events.
+ODIN by default will allow for exploring any data set (i.e. index) in Elasticsearch. To restrict what data users can explore, you will need to edit [the configuration file](04_Configuration.md).
 
-## Running (without compiling)
+Here are few configurations tips that we use for our own production server:
+
+2- Enable CORS by adding the following three lines to config/config/elasticsearch.yml
+
+http.cors.enabled: true
+http.cors.allow-origin: /.*/
+http.cors.allow-credentials: true
+
+3- (optional) install readonlyrest plugin
+
+bin/elasticsearch-plugin install file://<download_path>/readonlyrest-*.zip
+
+create file conf/readonlyrest.yml and add the following snippet
+"""
+readonlyrest:
+    access_control_rules:
+
+    - name: "Block 1 - Allowing anything from localhost"
+      hosts: [127.0.0.1]
+
+    - name: "Block 2 - Other hosts can only read certain indices"
+      actions: ["indices:data/read/*","indices:admin/get","indices:admin/mappings/get","cluster:monitor/main"]
+      indices: ["*"]
+"""
+
+4- In config/elasticsearch.yml set the bind address to global for public use
+network.host: [_local_, _global_]
+
+
+### 2 Web server 
+
 Extract [`dist.zip`](../src/dist/dist.zip) to your static web server (e.g. nginx), then follow the instructions on the [Configuration](04_Configuration.md) page
 
 Note: if you are using a subdirecotry (not installing a root) you need to change base href in the `index.html` file. For example:
 ```html
 <base href="/app/">
 ````
+
+### 3 Matomo (optional, needed for analytics service)
+
+If you install Matomo, [configure](08_Analytics) it, and enable it in ODIN, it records user statistics and different events.
+
+
 
 # Compiling from source
 
