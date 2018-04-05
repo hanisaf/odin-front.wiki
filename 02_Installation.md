@@ -14,16 +14,16 @@ ODIN by default will allow for exploring any data set (i.e. index) in Elasticsea
 
 Here are few configurations tips that we use for our own production server:
 
-- Enable CORS by adding the following three lines to config/config/elasticsearch.yml
+#### Enable CORS by adding the following three lines to config/config/elasticsearch.yml
 
 http.cors.enabled: true
 http.cors.allow-origin: /.*/
 http.cors.allow-credentials: true
 
-- To allow for public access over the Internet, in config/elasticsearch.yml set the bind address to global for public use
+#### To allow for public access over the Internet, in config/elasticsearch.yml set the bind address to global for public use
 network.host: [_local_, _global_]
 
-- (optional) install readonlyrest plugin
+#### (optional) install readonlyrest plugin
 
 Elasticsearch does not provide a security layer. Running Elasticsearch on a public server is strongly discouraged. Several commercial and open-source plugins are available to add a security layer to Elasticsearch. We like and use [ReadonlyREST](https://github.com/sscarduzio/elasticsearch-readonlyrest-plugin).
 
