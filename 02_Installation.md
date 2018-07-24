@@ -16,9 +16,11 @@ Here are few configurations tips that we use for our own production server:
 
 Enable CORS by adding the following three lines to config/config/elasticsearch.yml
 
+```
 http.cors.enabled: true
 http.cors.allow-origin: /.*/
 http.cors.allow-credentials: true
+```
 
 ### Enable public access (optional)
 
