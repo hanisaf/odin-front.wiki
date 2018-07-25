@@ -25,7 +25,10 @@ http.cors.allow-credentials: true
 ### Enable public access (optional)
 
 To allow for public access over the Internet, in `config/elasticsearch.yml` set the bind address to global for public use
+
+```
 network.host: [_local_, _global_]
+```
 
 ### Install a security plugin (optional)
 
