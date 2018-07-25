@@ -52,7 +52,11 @@ readonlyrest:
       indices: ["*"]
 ```
 
+If you have another security plugin, make sure you disable it as well. For example, if xpack is installed, disabled it in ```elasticsearch.yml```
 
+```
+xpack.security.enabled: false
+```
 
 
 ## 2 Web server 
